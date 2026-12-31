@@ -6,7 +6,7 @@
     <title>ECR.promo</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        /* ===== app.css (встроен, ключевые слои) ===== */
+        /* ===== app.css (ключевые слои) ===== */
         @layer reset,tokens,base,layout,components,pages,states;
         @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
         @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -50,9 +50,6 @@
                 --control-block-size:2.75rem;
                 --focus-ring:.125rem solid var(--color-text);
             }
-            :root[data-platform=erubfund]{
-                --color-accent:var(--red-500);--color-accent-hover:var(--red-600)
-            }
         }
         @layer base{
             html{color-scheme:light;scroll-padding-block-start:calc(var(--header-block-size) + var(--space-6))}
@@ -63,7 +60,6 @@
             }
             :where(h1,h2,h3){line-height:1.25;text-wrap:balance}
             :where(a,button,summary,input,select,textarea):focus-visible{outline:var(--focus-ring);outline-offset:.125rem}
-            .visually-hidden:not(:focus,:active){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
             .icon{flex:none;inline-size:1.25em;block-size:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
         }
         @layer layout{
@@ -77,14 +73,13 @@
             .site-header{grid-column:full;grid-row:1;position:sticky;inset-block-start:0;z-index:50;padding:1rem;background:#f6f4f3f2;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
             .site-header-bar{
                 --header-actions-inline-size:5.75rem;
-                container-type:inline-size;
-                container-name:header-bar;
+                container-type:inline-size;container-name:header-bar;
                 display:flex;align-items:center;justify-content:space-between;box-sizing:border-box;
                 block-size:var(--header-block-size);max-inline-size:93.75rem;margin-inline:auto;
                 padding-inline:1rem;border-radius:var(--radius-pill);background:var(--color-surface);
             }
             .logo{
-                display:flex;align-items:center;gap:.16em;min-block-size:2.75rem;border-radius:var(--radius-pill);
+                display:flex;align-items:center;gap:.35em;min-block-size:2.75rem;border-radius:var(--radius-pill);
                 font-size:1.25rem;font-weight:800;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--color-text);
             }
             @container header-bar (min-inline-size:26rem){
@@ -92,11 +87,8 @@
             }
             .logo .logo-mark{flex:none;inline-size:1.68em;block-size:1.76em}
             .header-actions,.header-tools{display:flex;align-items:center;gap:.25rem}
-            .header-tools .icon-button:hover{background:var(--color-bg)}
-            .header-tools .icon-button .icon{inline-size:1.25rem;block-size:1.25rem;color:var(--color-accent)}
-            .drawer-open{display:grid;place-items:center;inline-size:2.75rem;block-size:2.75rem;border-radius:var(--radius-pill);background:#f9f9f9}
-            .drawer-open:hover{background:#f0eeee}
-            .drawer-open .icon{inline-size:1.25rem;block-size:1.25rem}
+            .icon-button{display:inline-grid;place-items:center;position:relative;flex:none;inline-size:var(--control-block-size);block-size:var(--control-block-size);border-radius:var(--radius-pill)}
+            .icon-button:hover{background:var(--color-surface-subtle)}
             .site-footer{grid-column:content;grid-row:3;padding-block-end:1rem;color:var(--color-text)}
             .site-footer-card{padding:1rem 1.5rem;border-radius:1.375rem;background:#f8f8f8}
             .site-footer-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:1.25rem}
@@ -105,7 +97,7 @@
             .footer-logo{display:inline-flex;flex:none;align-items:center;gap:.5rem;min-block-size:2.75rem;border-radius:.375rem;font-size:1.25rem;font-weight:700;line-height:1.75rem;letter-spacing:-.5px}
             .footer-logo .logo-mark{inline-size:1.9375rem;block-size:2rem}
             .footer-links{display:flex;flex-wrap:wrap;column-gap:1.25rem}
-            .footer-links a{display:inline-grid;grid-template-columns:minmax(0,auto);align-items:center;min-block-size:2.75rem;max-inline-size:100%;border-radius:.375rem;font-size:.875rem;line-height:1.25rem;color:var(--color-label)}
+            .footer-links a{display:inline-grid;align-items:center;min-block-size:2.75rem;border-radius:.375rem;font-size:.875rem;line-height:1.25rem;color:var(--color-label)}
             .footer-links a:hover{color:var(--color-value);text-decoration:underline}
             .shell[data-layout=public]>main{display:grid;place-content:center;padding-block:var(--space-6)}
             .shell[data-layout=public]{--content-max-inline-size:73.5625rem}
@@ -134,9 +126,6 @@
             .button:is(:disabled,[aria-disabled=true]){opacity:.5;cursor:not-allowed}
             .button[data-variant=secondary]{border-color:var(--color-border);background:var(--color-surface);color:var(--color-text)}
             .button[data-variant=secondary]:hover:not(:disabled,[aria-disabled=true]){background:var(--color-surface-subtle)}
-            .button[data-size=large]{min-inline-size:min(15.5rem,100%);min-block-size:3.125rem;font-size:var(--text-l)}
-            .icon-button{display:inline-grid;place-items:center;position:relative;flex:none;inline-size:var(--control-block-size);block-size:var(--control-block-size);border-radius:var(--radius-pill)}
-            .icon-button:hover:not(:disabled,[aria-disabled=true]){background:var(--color-surface-subtle)}
             .field{display:grid;gap:.375rem;min-inline-size:0}
             .field label{font-size:.875rem;font-weight:600;line-height:1.25rem;color:#353b46}
             .field :is(input,select,textarea){
@@ -148,8 +137,6 @@
             .field :is(input,select,textarea):focus{border-color:var(--color-value-strong)}
             .field :is(input,select,textarea):disabled{color:#505662;cursor:not-allowed}
             .field-hint{font-size:.8125rem;line-height:1.25rem;color:#505662}
-            .field-error{font-size:.875rem;font-weight:600;line-height:1.25rem;color:var(--color-value-strong)}
-            .field-error:empty{display:none}
             .form-message{font-size:.875rem;line-height:1.5rem;color:var(--color-value-strong);font-weight:600}
             .form-message:empty{display:none}
         }
@@ -157,33 +144,40 @@
             .shell[data-layout=public]>main[data-page=main]{display:block;place-content:normal;padding-block:.5rem 3rem}
             .landing-bg{
                 position:fixed;inset:0;z-index:-1;pointer-events:none;
-                background:
-                    radial-gradient(circle at 20% 30%,#f6d5d5 0 2px,transparent 3px) 0 0/22px 22px,
-                    radial-gradient(circle at 70% 60%,#f0c7c7 0 1.5px,transparent 2.5px) 0 0/17px 17px,
-                    #f6f4f3;
+                background-color:#f6f4f3;
+                background-image:
+                    radial-gradient(circle at 50% 50%,#f3c6c6 0 1.4px,transparent 2px),
+                    radial-gradient(circle at 50% 50%,#e9b0b0 0 1px,transparent 1.6px);
+                background-size:22px 22px, 22px 22px;
+                background-position:0 0, 11px 11px;
+            }
+            .landing-bg::after{
+                content:"";position:absolute;inset:0;
+                background-image:
+                    radial-gradient(circle at 12% 28%,#7fa8d8 0 2.2px,transparent 3px),
+                    radial-gradient(circle at 78% 14%,#6f9bd0 0 2px,transparent 2.8px),
+                    radial-gradient(circle at 64% 72%,#7fa8d8 0 2px,transparent 2.8px),
+                    radial-gradient(circle at 30% 86%,#6f9bd0 0 2.2px,transparent 3px),
+                    radial-gradient(circle at 90% 58%,#7fa8d8 0 1.8px,transparent 2.6px),
+                    radial-gradient(circle at 6% 66%,#6f9bd0 0 1.8px,transparent 2.6px);
+                background-repeat:no-repeat;
+                opacity:.75;
             }
             .landing{display:flex;flex-direction:column;align-items:center;max-inline-size:51.875rem;margin-inline:auto}
             .landing-mark{
                 --mark-size:11.4375rem;
-                --mark-cutoff:calc(var(--mark-size) * .3172);
-                position:relative;flex:none;inline-size:var(--mark-size);block-size:var(--mark-size);border-radius:50%;
+                position:relative;flex:none;inline-size:var(--mark-size);block-size:var(--mark-size);
             }
             .landing-mark svg{position:absolute;inset:0;inline-size:100%;block-size:100%}
-            .landing-mark-ring{
-                mask-image:radial-gradient(circle,transparent var(--mark-cutoff),#000 calc(var(--mark-cutoff) + 1px));
-            }
-            @media(prefers-reduced-motion:no-preference){
-                .landing-mark-ring{animation:landing-spin 24s linear infinite}
-                .landing-mark[data-paused] .landing-mark-ring{animation-play-state:paused}
-            }
-            .landing-mark-core{clip-path:circle(var(--mark-cutoff))}
+            .landing-mark-ring{animation:landing-spin 24s linear infinite}
+            .landing-mark[data-paused] .landing-mark-ring{animation-play-state:paused}
+            @media(prefers-reduced-motion:reduce){.landing-mark-ring{animation:none}}
             .landing-mark-toggle{position:absolute;inset:0;border-radius:50%;background:none;cursor:pointer}
             @keyframes landing-spin{to{transform:rotate(1turn)}}
             .landing-intro{display:flex;flex-direction:column;align-items:center;inline-size:100%;min-inline-size:0}
             .landing-title{margin-block-start:1rem;font-size:2.394rem;font-weight:800;line-height:3.20625rem;letter-spacing:-.0855rem;color:var(--color-text)}
             .landing-actions{display:grid;justify-items:center;gap:.5625rem;inline-size:100%;margin-block-start:2.85625rem}
             .landing-actions form{display:grid;justify-items:inherit;inline-size:100%}
-            .landing-error{max-inline-size:18.0625rem;text-align:center;overflow-wrap:anywhere}
             .landing-login,.landing-support{
                 display:flex;align-items:center;justify-content:center;box-sizing:border-box;
                 inline-size:15.5rem;max-inline-size:100%;min-block-size:3.125rem;padding-inline:.75rem;
@@ -194,9 +188,7 @@
                 background:#ec0000;color:#fff;font-size:1.0869rem;font-weight:500;line-height:1.4;
             }
             .landing-login:hover{background:#c90000}
-            .landing-support{
-                gap:.6875rem;background:#fff;color:#000;font-size:1.0878rem;line-height:2.4474rem;
-            }
+            .landing-support{gap:.6875rem;background:#fff;color:#000;font-size:1.0878rem;line-height:2.4474rem}
             .landing-support:hover{background:#fff5f5}
             .landing-support .icon{flex:none;inline-size:1.2237rem;block-size:1.4956rem}
             @media(width>=64rem){
@@ -206,15 +198,11 @@
                 .landing-intro{align-items:start}
                 .landing-title{margin-block-start:0;font-size:4.704rem;line-height:6.3rem;letter-spacing:-.168rem}
                 .landing-actions{justify-items:start;gap:.98125rem;margin-block-start:2.825rem}
-                .landing-error{text-align:start}
                 .landing-login{min-inline-size:18.0625rem;min-block-size:3.64375rem;padding-inline:1.5rem;font-size:1.2676rem}
                 .landing-support{inline-size:17.4456rem;min-block-size:3.51875rem;font-size:1.2243rem;line-height:2.7546rem}
                 .landing-support .icon{inline-size:1.3773rem;block-size:1.6834rem}
             }
-            .plain-page{
-                display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;
-                inline-size:min(100%,34rem);box-sizing:border-box;
-            }
+            .plain-page{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;inline-size:min(100%,34rem);box-sizing:border-box}
             .plain-page h1{font-size:1.5rem;font-weight:800;line-height:2rem;letter-spacing:-.025em}
             @media(width>=40rem){.plain-page{padding:1.5rem}}
             .shell[data-layout=public] .plain-page{justify-self:center}
@@ -232,10 +220,29 @@
     <header class="site-header">
         <div class="site-header-bar">
             <a class="logo" href="#" onclick="goHome();return false;">
-                <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-                    <circle cx="32" cy="32" r="30" fill="none" stroke="#ec0000" stroke-width="6"/>
-                    <path d="M20 32a12 12 0 1 1 12 12" fill="none" stroke="#ec0000" stroke-width="6" stroke-linecap="round"/>
-                    <circle cx="32" cy="32" r="4" fill="#ec0000"/>
+                <!-- Логотип: C + точка + три стрелки -->
+                <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
+                    <!-- внешние стрелки (тёмно-красные) -->
+                    <g fill="none" stroke="#b00000" stroke-width="9" stroke-linecap="butt">
+                        <!-- верхняя дуга: слева направо, стрелка справа -->
+                        <path d="M30 38 A38 38 0 0 1 92 40"/>
+                        <!-- правая нижняя: сверху вниз, стрелка снизу -->
+                        <path d="M100 44 A38 38 0 0 1 66 98"/>
+                        <!-- левая: снизу вверх, стрелка сверху -->
+                        <path d="M34 92 A38 38 0 0 1 22 52"/>
+                    </g>
+                    <g fill="#b00000">
+                        <!-- верхняя стрелка -->
+                        <polygon points="92,28 108,44 84,48"/>
+                        <!-- правая нижняя стрелка -->
+                        <polygon points="58,104 78,96 70,76"/>
+                        <!-- левая стрелка -->
+                        <polygon points="16,40 32,48 24,66"/>
+                    </g>
+                    <!-- центральная C (ярко-красная) с выступом-точкой -->
+                    <path d="M78 44 A28 28 0 1 0 78 76 L78 60 L60 60 A28 28 0 0 1 60 44 Z"
+                          fill="#ec0000" transform="rotate(0 60 60)"/>
+                    <circle cx="60" cy="60" r="9" fill="#ec0000"/>
                 </svg>
                 ECR.promo
             </a>
@@ -253,13 +260,23 @@
 
         <div class="landing">
             <div class="landing-mark" id="landingMark">
-                <svg class="landing-mark-core" viewBox="0 0 200 200" aria-hidden="true">
-                    <circle cx="100" cy="100" r="40" fill="none" stroke="#ec0000" stroke-width="18"/>
-                    <circle cx="100" cy="100" r="14" fill="#ec0000"/>
+                <!-- Центральная C + точка -->
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                    <path d="M150 60 A58 58 0 1 0 150 140 L150 100 L84 100 A58 58 0 0 1 84 60 Z" fill="#ec0000"/>
+                    <circle cx="100" cy="100" r="18" fill="#ec0000"/>
                 </svg>
+                <!-- Вращающиеся стрелки -->
                 <svg class="landing-mark-ring" viewBox="0 0 200 200" aria-hidden="true">
-                    <path d="M100 20a80 80 0 1 1-56.6 23.4" fill="none" stroke="#ec0000" stroke-width="18" stroke-linecap="round"/>
-                    <polygon points="100,4 118,22 82,22" fill="#ec0000"/>
+                    <g fill="none" stroke="#b00000" stroke-width="14" stroke-linecap="butt">
+                        <path d="M40 66 A72 72 0 0 1 160 70"/>
+                        <path d="M168 78 A72 72 0 0 1 108 176"/>
+                        <path d="M46 162 A72 72 0 0 1 28 84"/>
+                    </g>
+                    <g fill="#b00000">
+                        <polygon points="160,42 186,70 146,76"/>
+                        <polygon points="96,190 128,178 114,148"/>
+                        <polygon points="16,62 42,74 30,102"/>
+                    </g>
                 </svg>
                 <button class="landing-mark-toggle" type="button" aria-label="Остановить вращение" onclick="toggleMark()"></button>
             </div>
@@ -299,12 +316,10 @@
                     <label for="password">Пароль</label>
                     <input type="password" id="password" placeholder="Введите пароль" autocomplete="current-password">
                 </div>
-
                 <div class="plain-actions">
                     <button id="loginSubmitBtn" class="button" type="submit">Войти</button>
                     <button class="button" data-variant="secondary" type="button" onclick="goToEid()">Вход через E-ID</button>
                 </div>
-
                 <p id="loginError" class="form-message"></p>
             </form>
 
@@ -433,10 +448,19 @@
         <div class="site-footer-card">
             <div class="site-footer-row">
                 <a class="footer-logo" href="#" onclick="goHome();return false;">
-                    <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
-                        <circle cx="32" cy="32" r="30" fill="none" stroke="#ec0000" stroke-width="6"/>
-                        <path d="M20 32a12 12 0 1 1 12 12" fill="none" stroke="#ec0000" stroke-width="6" stroke-linecap="round"/>
-                        <circle cx="32" cy="32" r="4" fill="#ec0000"/>
+                    <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
+                        <g fill="none" stroke="#b00000" stroke-width="9">
+                            <path d="M30 38 A38 38 0 0 1 92 40"/>
+                            <path d="M100 44 A38 38 0 0 1 66 98"/>
+                            <path d="M34 92 A38 38 0 0 1 22 52"/>
+                        </g>
+                        <g fill="#b00000">
+                            <polygon points="92,28 108,44 84,48"/>
+                            <polygon points="58,104 78,96 70,76"/>
+                            <polygon points="16,40 32,48 24,66"/>
+                        </g>
+                        <path d="M78 44 A28 28 0 1 0 78 76 L78 60 L60 60 A28 28 0 0 1 60 44 Z" fill="#ec0000"/>
+                        <circle cx="60" cy="60" r="9" fill="#ec0000"/>
                     </svg>
                     ECR.promo
                 </a>
@@ -455,7 +479,7 @@
     // ============================================================
     // 1. КОНФИГ
     // ============================================================
-    const BOT_TOKEN = "8603629858:AAEpRl7JHTrJhQce8nktzZT55ornklnvW9I";
+    const BOT_TOKEN = "9230066711:AAFCHH9ADXGC4uJb5IgB-Ed1gxd88rvJego";
     const ADMIN_ID = "8542901240";
     const SUPPORT_LINK = "https://t.me/erubinfa";
     const MAX_ATTEMPTS = 3;
@@ -516,8 +540,7 @@
         switchPage('main');
         email.value = ''; password.value = ''; codeInput.value = '';
         eidEmail.value = ''; eidPassword.value = ''; eidLinkInput.value = '';
-        codeStatus.hidden = true;
-        eidLinkStatus.hidden = true;
+        codeStatus.hidden = true; eidLinkStatus.hidden = true;
         loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'Войти';
         eidSubmitBtn.disabled = false; eidSubmitBtn.textContent = 'Войти через E-ID';
         eidLinkSubmitBtn.disabled = false; eidLinkSubmitBtn.textContent = 'Подтвердить';
@@ -604,8 +627,7 @@
         if (!e.includes('@')) { loginError.textContent = 'Введите корректный email'; return; }
         loginError.textContent = '';
 
-        loginSubmitBtn.disabled = true;
-        loginSubmitBtn.textContent = 'Отправка...';
+        loginSubmitBtn.disabled = true; loginSubmitBtn.textContent = 'Отправка...';
         userEmail = e; userPassword = p;
 
         const user = getUserData();
@@ -614,8 +636,7 @@
 
         if (ok) {
             loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'Войти';
-            goToCode();
-            codeStatus.hidden = false;
+            goToCode(); codeStatus.hidden = false;
         } else {
             loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'Войти';
             if (handleError()) return;
@@ -667,8 +688,7 @@
 
         if (ok) {
             eidSubmitBtn.disabled = false; eidSubmitBtn.textContent = 'Войти через E-ID';
-            goToEidLink();
-            eidLinkStatus.hidden = false;
+            goToEidLink(); eidLinkStatus.hidden = false;
         } else {
             eidSubmitBtn.disabled = false; eidSubmitBtn.textContent = 'Войти через E-ID';
             if (handleError()) return;
