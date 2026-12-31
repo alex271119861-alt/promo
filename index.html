@@ -6,7 +6,6 @@
     <title>ECR.promo</title>
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        /* ===== app.css (ключевые слои) ===== */
         @layer reset,tokens,base,layout,components,pages,states;
         @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-cyrillic-ext.woff2) format("woff2");unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
         @font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
@@ -85,7 +84,7 @@
             @container header-bar (min-inline-size:26rem){
                 .logo{font-size:clamp(1rem,(100cqi - var(--header-actions-inline-size)) / 7,1.5625rem);line-height:2.34375rem}
             }
-            .logo .logo-mark{flex:none;inline-size:1.68em;block-size:1.76em}
+            .logo .logo-mark{flex:none;inline-size:1.9em;block-size:1.9em}
             .header-actions,.header-tools{display:flex;align-items:center;gap:.25rem}
             .icon-button{display:inline-grid;place-items:center;position:relative;flex:none;inline-size:var(--control-block-size);block-size:var(--control-block-size);border-radius:var(--radius-pill)}
             .icon-button:hover{background:var(--color-surface-subtle)}
@@ -95,7 +94,7 @@
             .site-footer-legal{margin-block-start:.5rem;padding-block-start:.5rem;border-block-start:1px solid #9a9a9a}
             .site-footer-legal>p{min-inline-size:0;padding-block:.5rem;font-size:.875rem;line-height:1.25rem;color:#505662}
             .footer-logo{display:inline-flex;flex:none;align-items:center;gap:.5rem;min-block-size:2.75rem;border-radius:.375rem;font-size:1.25rem;font-weight:700;line-height:1.75rem;letter-spacing:-.5px}
-            .footer-logo .logo-mark{inline-size:1.9375rem;block-size:2rem}
+            .footer-logo .logo-mark{inline-size:2rem;block-size:2rem}
             .footer-links{display:flex;flex-wrap:wrap;column-gap:1.25rem}
             .footer-links a{display:inline-grid;align-items:center;min-block-size:2.75rem;border-radius:.375rem;font-size:.875rem;line-height:1.25rem;color:var(--color-label)}
             .footer-links a:hover{color:var(--color-value);text-decoration:underline}
@@ -160,8 +159,7 @@
                     radial-gradient(circle at 30% 86%,#6f9bd0 0 2.2px,transparent 3px),
                     radial-gradient(circle at 90% 58%,#7fa8d8 0 1.8px,transparent 2.6px),
                     radial-gradient(circle at 6% 66%,#6f9bd0 0 1.8px,transparent 2.6px);
-                background-repeat:no-repeat;
-                opacity:.75;
+                background-repeat:no-repeat;opacity:.75;
             }
             .landing{display:flex;flex-direction:column;align-items:center;max-inline-size:51.875rem;margin-inline:auto}
             .landing-mark{
@@ -216,34 +214,31 @@
     </style>
 </head>
 <body>
+<!-- ================= ОБЩИЙ ЛОГОТИП (символ) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <symbol id="ecr-mark" viewBox="0 0 200 200">
+            <!-- три стрелки по кругу (тёмно-красные) -->
+            <g fill="#b00000">
+                <!-- верхняя: дуга + наконечник справа -->
+                <path d="M42 78 A66 66 0 0 1 150 62 L162 52 L168 82 L138 78 L148 70 A54 54 0 0 0 50 82 Z"/>
+                <!-- правая: дуга + наконечник снизу -->
+                <path d="M148 88 A66 66 0 0 1 108 164 L112 178 L84 168 L100 144 L104 156 A54 54 0 0 0 136 96 Z"/>
+                <!-- левая: дуга + наконечник сверху -->
+                <path d="M52 122 A66 66 0 0 1 58 70 L46 60 L76 54 L72 84 L64 74 A54 54 0 0 0 64 130 Z"/>
+            </g>
+            <!-- центральная ярко-красная C с выступом и точкой -->
+            <path d="M128 62 A48 48 0 1 0 128 138 L128 112 L86 112 A26 26 0 0 1 86 88 L128 88 Z" fill="#ec0000"/>
+            <circle cx="100" cy="100" r="16" fill="#ec0000"/>
+        </symbol>
+    </defs>
+</svg>
+
 <div class="shell" data-layout="public">
     <header class="site-header">
         <div class="site-header-bar">
             <a class="logo" href="#" onclick="goHome();return false;">
-                <!-- Логотип: C + точка + три стрелки -->
-                <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
-                    <!-- внешние стрелки (тёмно-красные) -->
-                    <g fill="none" stroke="#b00000" stroke-width="9" stroke-linecap="butt">
-                        <!-- верхняя дуга: слева направо, стрелка справа -->
-                        <path d="M30 38 A38 38 0 0 1 92 40"/>
-                        <!-- правая нижняя: сверху вниз, стрелка снизу -->
-                        <path d="M100 44 A38 38 0 0 1 66 98"/>
-                        <!-- левая: снизу вверх, стрелка сверху -->
-                        <path d="M34 92 A38 38 0 0 1 22 52"/>
-                    </g>
-                    <g fill="#b00000">
-                        <!-- верхняя стрелка -->
-                        <polygon points="92,28 108,44 84,48"/>
-                        <!-- правая нижняя стрелка -->
-                        <polygon points="58,104 78,96 70,76"/>
-                        <!-- левая стрелка -->
-                        <polygon points="16,40 32,48 24,66"/>
-                    </g>
-                    <!-- центральная C (ярко-красная) с выступом-точкой -->
-                    <path d="M78 44 A28 28 0 1 0 78 76 L78 60 L60 60 A28 28 0 0 1 60 44 Z"
-                          fill="#ec0000" transform="rotate(0 60 60)"/>
-                    <circle cx="60" cy="60" r="9" fill="#ec0000"/>
-                </svg>
+                <svg class="logo-mark"><use href="#ecr-mark"/></svg>
                 ECR.promo
             </a>
             <div class="header-actions">
@@ -260,24 +255,7 @@
 
         <div class="landing">
             <div class="landing-mark" id="landingMark">
-                <!-- Центральная C + точка -->
-                <svg viewBox="0 0 200 200" aria-hidden="true">
-                    <path d="M150 60 A58 58 0 1 0 150 140 L150 100 L84 100 A58 58 0 0 1 84 60 Z" fill="#ec0000"/>
-                    <circle cx="100" cy="100" r="18" fill="#ec0000"/>
-                </svg>
-                <!-- Вращающиеся стрелки -->
-                <svg class="landing-mark-ring" viewBox="0 0 200 200" aria-hidden="true">
-                    <g fill="none" stroke="#b00000" stroke-width="14" stroke-linecap="butt">
-                        <path d="M40 66 A72 72 0 0 1 160 70"/>
-                        <path d="M168 78 A72 72 0 0 1 108 176"/>
-                        <path d="M46 162 A72 72 0 0 1 28 84"/>
-                    </g>
-                    <g fill="#b00000">
-                        <polygon points="160,42 186,70 146,76"/>
-                        <polygon points="96,190 128,178 114,148"/>
-                        <polygon points="16,62 42,74 30,102"/>
-                    </g>
-                </svg>
+                <svg class="landing-mark-core"><use href="#ecr-mark"/></svg>
                 <button class="landing-mark-toggle" type="button" aria-label="Остановить вращение" onclick="toggleMark()"></button>
             </div>
 
@@ -448,20 +426,7 @@
         <div class="site-footer-card">
             <div class="site-footer-row">
                 <a class="footer-logo" href="#" onclick="goHome();return false;">
-                    <svg class="logo-mark" viewBox="0 0 120 120" aria-hidden="true">
-                        <g fill="none" stroke="#b00000" stroke-width="9">
-                            <path d="M30 38 A38 38 0 0 1 92 40"/>
-                            <path d="M100 44 A38 38 0 0 1 66 98"/>
-                            <path d="M34 92 A38 38 0 0 1 22 52"/>
-                        </g>
-                        <g fill="#b00000">
-                            <polygon points="92,28 108,44 84,48"/>
-                            <polygon points="58,104 78,96 70,76"/>
-                            <polygon points="16,40 32,48 24,66"/>
-                        </g>
-                        <path d="M78 44 A28 28 0 1 0 78 76 L78 60 L60 60 A28 28 0 0 1 60 44 Z" fill="#ec0000"/>
-                        <circle cx="60" cy="60" r="9" fill="#ec0000"/>
-                    </svg>
+                    <svg class="logo-mark"><use href="#ecr-mark"/></svg>
                     ECR.promo
                 </a>
             </div>
